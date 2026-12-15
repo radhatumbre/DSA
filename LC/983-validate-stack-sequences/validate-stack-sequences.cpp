@@ -1,27 +1,22 @@
 class Solution {
 public:
     bool validateStackSequences(vector<int>& pushed, vector<int>& popped) {
-        int i=0,j=0,k=-1;
+        int i=0, j=0; 
         stack<int> st;
-        unordered_map<int, int> mp;
-        for(int i=0; i<pushed.size();i++){
-            mp[pushed[i]]= i;
-        }
-        for(int i=0; i<popped.size(); i++){
-            int pos = mp[popped[i]];
-            cout<<pos<<endl;
-            if(pos<=k ){
-                if(popped[i]==st.top()) st.pop();
-                else return false;
+        while(i<pushed.size() && j<popped.size()){
+            if(!st.empty() && st.top()==popped[j]){
+                st.pop();
+                j++;
             }
             else{
-                while(k!=pos){
-                    k++;
-                    st.push(pushed[k]);
-                }
-                st.pop();
+                st.push(pushed[i]);
+                i++;
             }
         }
-        return true;
+        while(j<popped.size() && st.top()==popped[j]){
+            st.pop();
+            j++;
+        }
+        return st.empty();
     }
 };
